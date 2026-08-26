@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F7F2E7;
+  background-image: radial-gradient(circle at 1px 1px, rgba(24, 36, 55, 0.06) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* visible focus ring, kept consistent across custom controls */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #C6972F;
+  outline-offset: 2px;
+}
+
+/* perforated / boarding-pass stub edge used on destination cards */
+.stub-edge {
+  position: relative;
+}
+
+.stub-edge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(24, 36, 55, 0.35) 0,
+    rgba(24, 36, 55, 0.35) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+.stub-notch::before,
+.stub-notch::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #F7F2E7;
+  border-radius: 9999px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.stub-notch::before {
+  left: -8px;
+}
+
+.stub-notch::after {
+  right: -8px;
+}
+
+/* dotted flight-path used in the hero and section dividers */
+.flight-path {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(247, 242, 231, 0.55) 0,
+    rgba(247, 242, 231, 0.55) 5px,
+    transparent 5px,
+    transparent 13px
+  );
+  height: 1px;
+}
+
+.flight-path-ink {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(24, 36, 55, 0.3) 0,
+    rgba(24, 36, 55, 0.3) 5px,
+    transparent 5px,
+    transparent 13px
+  );
+  height: 1px;
+}
